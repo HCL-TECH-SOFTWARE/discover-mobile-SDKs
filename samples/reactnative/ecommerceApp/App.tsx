@@ -80,47 +80,48 @@ function App(): React.JSX.Element {
           'Home':{
               pause: false,
               takeScreenShot: true,
-              blurScreenShot: 5,
-              enableScreenshotForTypes4And11: false,
+              blurScreenShot: 20,
+              enableScreenshotForTypes4And11: true,
               buttonTextLabelSource: 1
           },
           'Product':{
               pause: false,
               takeScreenShot: true,
-              blurScreenShot: 6,
-              enableScreenshotForTypes4And11: false,
+              blurScreenShot: 0,
+              enableScreenshotForTypes4And11: true,
               buttonTextLabelSource: 1
           },
           'Cart':{
               pause: false,
               takeScreenShot: true,
-              blurScreenShot: 7,
-              enableScreenshotForTypes4And11: false,
-              buttonTextLabelSource: 1
+              blurScreenShot: 0,
+              enableScreenshotForTypes4And11: true,
+              buttonTextLabelSource: 2
           },
           'Shipping':{
               pause: false,
               takeScreenShot: true,
-              blurScreenShot: 8,
-              enableScreenshotForTypes4And11: false,
-              buttonTextLabelSource: 1
+              blurScreenShot: 0,
+              enableScreenshotForTypes4And11: true,
+              buttonTextLabelSource: 2
           },
           'Billing':{
               pause: false,
               takeScreenShot: true,
-              blurScreenShot: 9,
-              enableScreenshotForTypes4And11: false,
-              buttonTextLabelSource: 1
+              blurScreenShot: 0,
+              enableScreenshotForTypes4And11: true,
+              buttonTextLabelSource: 2
           },
           'OrderConfirmation':{
               pause: false,
               takeScreenShot: true,
-              blurScreenShot: 10,
-              enableScreenshotForTypes4And11: false,
-              buttonTextLabelSource: 1
+              blurScreenShot: 0,
+              enableScreenshotForTypes4And11: true,
+              buttonTextLabelSource: 2
           },
       }
   };
+  hclDiscoverReactNative.debugFlag = true;
   console.debug('Calling hclDiscoverReactNative.start', hclDiscoverReactNative.start);
   hclDiscoverReactNative.start( options ).then( (value) => {
       console.debug('the session value is', value);

@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   SafeAreaView,
   Alert,
+  Pressable
 } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { RootStackParamList } from '../../App';
@@ -53,11 +54,13 @@ const ProductScreen: React.FC<ProductScreenProps> = ({ route, navigation }) => {
       [
         {
           text: 'Continue Shopping',
+          testID: 'continue-shopping-button',
           onPress: () => navigation.goBack(),
           style: 'default',
         },
         {
           text: 'Go to Cart',
+          testID: 'go-to-cart-button',
           onPress: () => navigation.navigate('Cart'),
           style: 'default',
         },
@@ -133,6 +136,21 @@ const ProductScreen: React.FC<ProductScreenProps> = ({ route, navigation }) => {
           >
             <Text style={styles.addToCartText}>Add to Cart</Text>
           </TouchableOpacity>
+          <Pressable
+            onPress={() =>
+              Alert.alert('Inline Alert', 'Text', [
+                {
+                  text: 'OK',
+                  testID: 'OK-button',
+                  onPress: () => {
+                    console.log('Alert confirmed');
+                  },
+                },
+              ])
+            }
+          >
+            <Text>Open Alert</Text>
+          </Pressable>
         </View>
       </ScrollView>
     </SafeAreaView>

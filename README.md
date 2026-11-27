@@ -11,9 +11,9 @@
 ## What's New
 
 Bug fixes and performance improvements:
-1. Automatic capture of button clicks only if session id exists.
-2. Fix for screenshot capture issues during transition or navigation of screens.
-3. Android screenshot capture improvements and bug fixes.
+1. Alert button clicks are automatically tracked - inline Alert buttons click tracking support added.
+2. Logs are turned off by default - enable it through the app by using debugFlag.
+   
 
 ## Introduction
 
@@ -295,6 +295,8 @@ useEffect(() => {
    If takeScreenShot is false no screenshots are taken across the app.
 10. buttonTextLabelSource param is used to select the button text for auto capture of click events as type 4 messages.
    By default it is set to 1 to capture text from the button text. Set it as 2 to capture text from the testID param from the app.
+11. Logs can be turned on and off by using debugFlag param.
+    Ex: hclDiscoverReactNative.debugFlag = true;
 
 
 ## Contributing

@@ -24,7 +24,14 @@ import DeviceInfo from 'react-native-device-info';
 import { sha256 } from 'react-native-sha256';
 import { DiscoverTextInputContext } from './DiscoverTextInputContext';
 
-const REACT_NATIVE_HCL_DISCOVER_VERSION = '1.0.30';
+const REACT_NATIVE_HCL_DISCOVER_VERSION = '1.0.31';
+
+// Initialize global Discover click tracker
+if (typeof globalThis !== 'undefined') {
+  if (typeof globalThis.__HCL_DISCOVER_TRACK_CLICK__ !== 'function') {
+    globalThis.__HCL_DISCOVER_TRACK_CLICK__ = function () {};
+  }
+}
 
 const LINKING_ERROR =
   `The package 'react-native-hcl-discover' doesn't seem to be linked. Make sure: \n\n` +
@@ -80,7 +87,7 @@ var hclDiscoverLib = (function () {
     var _hclDiscoverLib = {};
 
     /* public variables */
-    _hclDiscoverLib.debugFlag = true;
+    _hclDiscoverLib.debugFlag = false;
     let appStateSubscription;
 
     /* public methods */
